@@ -1,0 +1,43 @@
+<div class="card">
+<figure class = "movieCard mb-0">
+<!--<img
+ src="https://image.tmdb.org/t/p/w500/{{movieobj.backdrop_path}}" 
+alt="Movie Name" title = "Movie Name"/>-->
+
+<img
+ [src]="'https://image.tmdb.org/t/p/w500/'+ movieobj.backdrop_path" 
+[title]="movieobj.title || movieobj.original_title" 
+[alt]= "movieobj.title||movieobj.original_title"
+/>
+
+<figcaption>
+<div class= "titleInfo">
+<div class ="row">
+<div class= "col-8">
+<h2>{{movieobj.title||movieobj.original_title}}</h2>
+</div>
+<div class="col-2">
+<h3><span class="badge"
+    [ngClass]="{
+        'badge-success':movieobj.vote_average >= 7,
+        'badge-warning':movieobj.vote_average >= 5  && movieobj.vote_average < 7,
+        'badge-danger':movieobj.vote_average < 5
+    }">
+    {{movieobj.vote_average}}
+</span>
+</h3>
+</div>
+
+</div>
+</div>
+</figcaption>
+<div class= "overview">
+<h5>{{movieobj.title || movieobj.original_title}}</h5>
+<p>
+    {{movieobj.overview}}
+</p>
+</div>
+
+</figure>
+
+</div>
